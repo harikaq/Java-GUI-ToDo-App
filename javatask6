@@ -1,0 +1,67 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.DefaultListSelectionModel;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class ToDoApp extends JFrame {
+    private DefaultListModel<String> taskListModel;
+    private JList<String> taskList;
+    private JTextField taskInput;
+    private JButton addButton, deleteButton;
+
+    public ToDoApp() {
+        setTitle("To-Do List App");
+        setSize(400, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+
+        JPanel inputPanel = new JPanel(new BorderLayout(5, 5));
+        taskInput = new JTextField();
+        addButton = new JButton("Add Task");
+        inputPanel.add(taskInput, BorderLayout.CENTER);
+        inputPanel.add(addButton, BorderLayout.EAST);
+
+        
+        taskListModel = new DefaultListModel<>();
+        taskList = new JList<>(taskListModel);
+        taskList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        JScrollPane scrollPane = new JScrollPane(taskList);
+
+        deleteButton = new JButton("Delete Task");
+
+        add(inputPanel, BorderLayout.NORTH);
+        add(scrollPane, BorderLayout.CENTER);
+        add(deleteButton, BorderLayout.SOUTH);
+
+        addButton.addActionListener(new ActionListener() {
+            
+            public void actionPerformed(ActionEvent e) {
+                String task = taskInput.getText().trim();
+                if (!task.isEmpty()) {
+                    taskListModel.addElement(task);
+                    taskInput.setText("");
+                } else {
+                    JOptionPane.showMessageDialog(ToDoApp.this, "Please enter a task!");
+                }
+            }
+        });
+
+           deleteButton.addActionListener(new ActionListener() {
+           public void actionPerformed(ActionEvent e) {
+                int selectedIndex = taskList.getSelectedIndex();
+                if (selectedIndex != -1) {
+                    taskListModel.remove(selectedIndex);
+                } else {
+                    JOptionPane.showMessageDialog(ToDoApp.this, "Please select a task to delete!");
+                }
+            }
+        });
+
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(ToDoApp::new);
+    }
+}
